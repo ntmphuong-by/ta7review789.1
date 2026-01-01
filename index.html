@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>REVIEW 3 (Units 7-8-9) - Full Textbook Edition</title>
+<style>
+  :root {
+    --primary: #F44336; /* Review Red */
+    --secondary: #2196F3; /* Skill Blue */
+    --accent: #FFC107; /* Highlight Yellow */
+    --bg: #263238; /* Dark Background */
+    --card: #ECEFF1;
+    --text: #263238;
+    --correct: #2E7D32;
+    --wrong: #C62828;
+  }
+
+  body { margin: 0; font-family: 'Segoe UI', Tahoma, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 70px; }
+  
+  /* HEADER */
+  header {
+    background: #37474F; padding: 15px 20px; border-bottom: 3px solid var(--accent);
+    position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center;
+    color: white; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  }
+  .brand { font-size: 20px; font-weight: 900; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; }
+  .stats { font-size: 14px; font-weight: bold; color: #B0BEC5; }
+  .score-box { background: var(--secondary); padding: 5px 12px; border-radius: 15px; color: white; margin-left: 10px; }
+
+  /* CONTAINER */
+  .container { max-width: 950px; margin: 25px auto; padding: 0 15px; display: grid; grid-template-columns: 260px 1fr; gap: 25px; }
+  @media (max-width: 850px) { .container { grid-template-columns: 1fr; } }
+
+  /* SIDEBAR */
+  .sidebar {
+    background: #CFD8DC; border-radius: 12px; padding: 15px; height: fit-content;
+    position: sticky; top: 90px; border: 1px solid #B0BEC5;
+    max-height: 80vh; overflow-y: auto;
+  }
+  .nav-btn {
+    display: block; width: 100%; text-align: left; padding: 12px; border: none; background: transparent;
+    color: #455A64; cursor: pointer; border-radius: 8px; font-size: 14px; margin-bottom: 5px; border-bottom: 1px solid #B0BEC5; font-weight: 600;
+  }
+  .nav-btn:hover { background: #B0BEC5; color: #000; }
+  .nav-btn.active { background: var(--primary); color: #fff; font-weight: 800; box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
+
+  /* MAIN CONTENT */
+  .slide { 
+    background: var(--card); padding: 30px; border-radius: 15px; border: 1px solid #B0BEC5;
+    min-height: 450px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); animation: fadeIn 0.4s ease-out;
+  }
+  @keyframes fadeIn { from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)} }
+
+  h2 { margin: 0 0 15px 0; color: var(--secondary); font-size: 24px; border-bottom: 2px solid #90A4AE; padding-bottom: 10px;}
+  .desc { color: #546E7A; font-style: italic; font-size: 15px; margin-bottom: 25px; }
+
+  /* READING & DIALOGUE SCROLL */
+  .scroll-content {
+    background: #fff; padding: 20px; border-radius: 10px; max-height: 400px; overflow-y: auto;
+    font-size: 16px; line-height: 1.7; border: 1px solid #B0BEC5; margin-bottom: 20px; color: #263238;
+  }
+  .line { padding: 10px; border-radius: 6px; margin-bottom: 8px; cursor: pointer; border-left: 4px solid transparent; }
+  .line:hover { background: #ECEFF1; }
+  .line.active { background: #FFF9C4; border-left-color: var(--accent); font-weight: 600; }
+  .role { font-weight: 800; color: var(--primary); text-transform: uppercase; font-size: 12px; margin-right: 8px; }
+  .en { display: block; color: #263238; }
+  .vi { display: block; font-size: 14px; color: #78909C; margin-top: 4px; font-style: italic; }
+  .hidden { display: none !important; }
+
+  /* QUIZ STYLES */
+  .q-block { margin-bottom: 35px; border-bottom: 1px dashed #90A4AE; padding-bottom: 25px; }
+  .q-text { font-size: 18px; font-weight: 700; margin-bottom: 12px; color: #263238; }
+  .q-vi { font-size: 15px; color: #546E7A; margin-bottom: 15px; font-style: italic; }
+
+  /* OPTIONS GRID */
+  .opts-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+  .opt-btn {
+    padding: 14px 20px; background: #fff; border: 2px solid #CFD8DC; border-radius: 12px; color: #37474F;
+    cursor: pointer; transition: 0.2s; font-size: 15px; font-weight: 600;
+    flex: 1 1 45%; 
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  }
+  .opt-btn:hover { background: #E0F7FA; border-color: var(--secondary); transform: translateY(-2px); }
+  .opt-sub { font-size: 13px; color: #78909C; margin-top: 4px; font-style: italic; font-weight: 400; }
+
+  /* FEEDBACK */
+  .opt-btn.correct { background: #C8E6C9; border-color: var(--correct); color: var(--correct); pointer-events: none; }
+  .opt-btn.wrong { background: #FFCDD2; border-color: var(--wrong); color: var(--wrong); opacity: 0.8; pointer-events: none; }
+  
+  .expl-box {
+    margin-top: 15px; padding: 15px; background: #E3F2FD; border-left: 5px solid var(--secondary);
+    border-radius: 6px; font-size: 14px; color: #0D47A1; display: none; animation: slideDown 0.3s;
+  }
+  .expl-title { font-weight: 800; color: var(--secondary); text-transform: uppercase; font-size: 11px; display: block; margin-bottom: 5px; }
+  @keyframes slideDown { from{opacity:0; transform:translateY(-10px)} to{opacity:1; transform:translateY(0)} }
+
+  /* FOOTER */
+  .footer {
+    position: fixed; bottom: 0; left: 0; width: 100%; background: #37474F;
+    padding: 12px; display: flex; justify-content: center; gap: 15px; border-top: 1px solid #455A64; z-index: 200;
+  }
+  .ctrl-btn {
+    background: #455A64; color: #ECEFF1; border: 1px solid #78909C; padding: 10px 25px; border-radius: 25px;
+    cursor: pointer; font-weight: bold; font-size: 13px; transition: 0.2s;
+  }
+  .ctrl-btn:hover { background: #546E7A; }
+  .ctrl-btn.active { background: var(--accent); color: #37474F; border-color: var(--accent); box-shadow: 0 0 10px rgba(255, 193, 7, 0.5); }
+  .ctrl-btn.music-on { background: #E040FB; border-color: #E040FB; animation: glow 1.5s infinite; color: white; }
+  @keyframes glow { 0%{box-shadow:0 0 5px #E040FB;} 50%{box-shadow:0 0 15px #E040FB;} 100%{box-shadow:0 0 5px #E040FB;} }
+
+  .next-btn {
+    background: var(--secondary); color: white; padding: 12px; width: 100%; border: none;
+    border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 20px; display: none; font-size: 16px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  }
+  .next-btn:hover { background: #1976D2; }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .slide { padding: 15px; }
+    .opts-grid { flex-direction: column; }
+    .opt-btn { flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">REVIEW 3 (UNITS 7-8-9)</div>
+  <div class="stats">
+    Tiến độ: <span id="qCount">0</span>/<span id="totalQ">0</span> 
+    <span class="score-box">Điểm: <span id="score">0</span></span>
+  </div>
+</header>
+
+<div class="container">
+  <aside class="sidebar" id="sidebar">
+    </aside>
+
+  <main id="main">
+    </main>
+</div>
+
+<div class="footer">
+  <button class="ctrl-btn" id="btnMusic" onclick="toggleMusic()">🎵 Nhạc: OFF</button>
+  <button class="ctrl-btn active" id="btnVi" onclick="toggleVi()">🇻🇳 Dịch: ON</button>
+  <button class="ctrl-btn" onclick="if(confirm('Làm lại từ đầu?')) location.reload()">↻ Reset</button>
+</div>
+
+<script>
+/* ==========================================================================
+   DATABASE - REVIEW 3 (Global Success 7 - P.96-97)
+   Based on uploaded images: image_29132b.jpg & image_2915ec.jpg
+   ========================================================================== */
+const DATA = [
+  // --- LANGUAGE FOCUS: PRONUNCIATION ---
+  {
+    id: "pron_1a", title: "1a. Pronunciation", desc: "Choose word with different underlined part", type: "quiz",
+    qs: [
+      {q:"1. Choose the word with different underlined part (a):", v:"Chọn từ có phần gạch chân phát âm khác.", o:[{t:"A. careful",v:"/eə/"},{t:"B. patient",v:"/eɪ/"},{t:"C. parade",v:"/ə/"}], a:2, e:"'parade' /pə'reɪd/, 'careful' /'keəfl/, 'patient' /'peɪʃnt/. (Đáp án C - âm schwa)"},
+      {q:"2. Choose the word with different underlined part (i):", v:"Chọn từ có phần gạch chân phát âm khác.", o:[{t:"A. tonight",v:"/aɪ/"},{t:"B. time",v:"/aɪ/"},{t:"C. favourite",v:"/ɪ/"}], a:2, e:"'favourite' /'feɪvərɪt/ (âm i ngắn), còn lại là /aɪ/."},
+      {q:"3. Choose the word with different underlined part (ea):", v:"Chọn từ có phần gạch chân phát âm khác.", o:[{t:"A. feature",v:"/iː/"},{t:"B. clear",v:"/ɪə/"},{t:"C. appear",v:"/ɪə/"}], a:0, e:"'feature' /'fiːtʃə/ (âm i dài), còn lại là /ɪə/."}
+    ]
+  },
+  {
+    id: "pron_1b", title: "1b. Pronunciation", desc: "Choose word with different stress pattern", type: "quiz",
+    qs: [
+      {q:"4. Choose word with different stress:", v:"Chọn từ có trọng âm khác.", o:[{t:"A. helmet",v:"(1)"},{t:"B. transport",v:"(1)"},{t:"C. believe",v:"(2)"}], a:2, e:"'believe' nhấn âm 2, còn lại âm 1."},
+      {q:"5. Choose word with different stress:", v:"Chọn từ có trọng âm khác.", o:[{t:"A. enjoy",v:"(2)"},{t:"B. boring",v:"(1)"},{t:"C. arrive",v:"(2)"}], a:1, e:"'boring' nhấn âm 1, còn lại âm 2."}
+    ]
+  },
+
+  // --- LANGUAGE FOCUS: VOCABULARY ---
+  {
+    id: "vocab_ex2", title: "2. Vocabulary - Road Signs", desc: "Match phrases to signs (Word Bank)", type: "quiz",
+    qs: [
+      {q:"Sign 1 (Red circle, crossed arrow right):", v:"Biển báo cấm rẽ phải.", o:[{t:"No right turn",v:"Cấm rẽ phải"},{t:"No left turn",v:""},{t:"School ahead",v:""}], a:0, e:"Biển cấm rẽ phải (No right turn)."},
+      {q:"Sign 2 (Blue circle, walking person):", v:"Biển báo dành cho người đi bộ.", o:[{t:"Walking only",v:"Chỉ dành cho đi bộ"},{t:"Road work",v:""},{t:"School ahead",v:""}], a:0, e:"Đường dành riêng cho người đi bộ."},
+      {q:"Sign 3 (Blue circle, arrow right):", v:"Biển báo hiệu lệnh rẽ phải.", o:[{t:"Turn right ahead",v:"Được rẽ phải"},{t:"No right turn",v:""},{t:"Walking only",v:""}], a:0, e:"Hướng đi phải theo (Turn right ahead)."},
+      {q:"Sign 4 (Red triangle, person working):", v:"Biển báo công trường.", o:[{t:"Road work",v:"Đang thi công"},{t:"School ahead",v:""},{t:"Walking only",v:""}], a:0, e:"Biển báo có công trường (Road work)."},
+      {q:"Sign 5 (Yellow diamond, children):", v:"Biển báo trường học.", o:[{t:"School ahead",v:"Trường học phía trước"},{t:"Road work",v:""},{t:"No left turn",v:""}], a:0, e:"Biển báo có trẻ em/trường học (School ahead)."}
+    ]
+  },
+  {
+    id: "vocab_ex3", title: "3. Vocabulary - Fill in", desc: "Use words: shocking, feast, Easter, fantasy, violent", type: "quiz",
+    qs: [
+      {q:"1. A ______ is a special meal with very good food.", v:"Một ______ là bữa ăn đặc biệt với đồ ngon.", o:[{t:"feast",v:"yến tiệc"},{t:"fantasy",v:""},{t:"Easter",v:""}], a:0, e:"Feast = Bữa tiệc lớn/Yến tiệc."},
+      {q:"2. This documentary has some ______ facts about a poor country.", v:"Phim tài liệu có những sự thật ______.", o:[{t:"shocking",v:"gây sốc"},{t:"violent",v:""},{t:"feast",v:""}], a:0, e:"Shocking facts = Sự thật gây sốc/bàng hoàng."},
+      {q:"3. Many children like ______ because they can paint and search for chocolate eggs.", v:"Trẻ em thích ______ vì được vẽ trứng.", o:[{t:"Easter",v:"Lễ Phục sinh"},{t:"fantasy",v:""},{t:"feast",v:""}], a:0, e:"Easter gắn liền với trứng sô-cô-la và vẽ trứng."},
+      {q:"4. In a ______ , you can see fairies, dragons, ghosts...", v:"Trong phim ______, bạn thấy tiên, rồng...", o:[{t:"fantasy",v:"giả tưởng"},{t:"violent",v:""},{t:"shocking",v:""}], a:0, e:"Fantasy = Phim giả tưởng (có phép thuật, sinh vật huyền bí)."},
+      {q:"5. You shouldn't watch this film because it's ______. There are many fighting scenes.", v:"Đừng xem phim này vì nó ______. Có nhiều cảnh đánh nhau.", o:[{t:"violent",v:"bạo lực"},{t:"shocking",v:""},{t:"fantasy",v:""}], a:0, e:"Violent = Bạo lực (có đánh nhau)."}
+    ]
+  },
+
+  // --- LANGUAGE FOCUS: GRAMMAR ---
+  {
+    id: "grammar_ex4", title: "4. Grammar - Find Mistake", desc: "Find incorrect underlined part & Correct it", type: "quiz",
+    qs: [
+      {q:"1. Did you <u>walk</u> to <u>the</u> supermarket? Yes, I <u>do</u>.", v:"Tìm lỗi sai.", o:[{t:"C. do -> did",v:"Sai thì"},{t:"A. walk",v:""},{t:"B. the",v:""}], a:0, e:"Câu hỏi quá khứ (Did) -> Trả lời ngắn: Yes, I did."},
+      {q:"2. Though he <u>rode</u> a motorcycle, <u>but</u> he didn't wear a <u>helmet</u>.", v:"Tìm lỗi sai.", o:[{t:"B. but -> (bỏ but)",v:"Thừa từ"},{t:"A. rode",v:""},{t:"C. helmet",v:""}], a:0, e:"Trong tiếng Anh, không dùng 'Though' và 'but' trong cùng một câu."},
+      {q:"3. There <u>is</u> a red light, so you <u>should</u> cross the road. <u>It's</u> dangerous.", v:"Tìm lỗi sai.", o:[{t:"B. should -> shouldn't",v:"Sai nghĩa"},{t:"A. is",v:""},{t:"C. It's",v:""}], a:0, e:"Đèn đỏ thì KHÔNG NÊN (shouldn't) qua đường."},
+      {q:"4. <u>Will</u> Lan <u>to</u> attend the music festival <u>this</u> Sunday?", v:"Tìm lỗi sai.", o:[{t:"B. to -> (bỏ to)",v:"Sai ngữ pháp"},{t:"A. Will",v:""},{t:"C. this",v:""}], a:0, e:"Sau Modal verb 'Will' là động từ nguyên thể không 'to' (attend)."},
+      {q:"5. <u>The</u> film <u>was</u> boring. <u>However</u> she watched it to the end.", v:"Tìm lỗi sai.", o:[{t:"C. However -> Although",v:"Sai liên từ"},{t:"A. The",v:""},{t:"B. was",v:""}], a:0, e:"Nối 2 mệnh đề trong 1 câu -> Although. (Hoặc nếu giữ However thì phải có dấu câu khác, nhưng trong bài tập này sửa thành Although hợp lý nhất)."}
+    ]
+  },
+  {
+    id: "grammar_ex5", title: "5. Grammar - Rewrite", desc: "Choose the correct rewritten sentence", type: "quiz",
+    qs: [
+      {q:"1. The distance from my house to my school is about five kilometres. (IT)", v:"Khoảng cách từ nhà đến trường là 5km.", o:[{t:"It is about 5 km from my house to my school.",v:""},{t:"It has 5 km to my school.",v:""},{t:"It is 5 km at my house.",v:""}], a:0, e:"Cấu trúc chỉ khoảng cách: It is (distance) from... to..."},
+      {q:"2. What is the distance between Ha Noi and Hai Phong? (HOW)", v:"Khoảng cách HN - HP là bao nhiêu?", o:[{t:"How far is it from Ha Noi to Hai Phong?",v:""},{t:"How long is Ha Noi to Hai Phong?",v:""},{t:"How many km Ha Noi and Hai Phong?",v:""}], a:0, e:"Hỏi khoảng cách: How far is it from... to...?"},
+      {q:"3. He was tired, but he still performed the lion dance. (ALTHOUGH)", v:"Mệt nhưng vẫn múa lân.", o:[{t:"Although he was tired, he performed the lion dance.",v:""},{t:"He performed, although he is tired.",v:""},{t:"Although he performed, he was tired.",v:""}], a:0, e:"Although + mệnh đề nhượng bộ (nguyên nhân) -> Although he was tired..."},
+      {q:"4. Walking here is dangerous because this lane is for cycling only. (SHOULDN'T)", v:"Đi bộ ở đây nguy hiểm...", o:[{t:"You shouldn't walk here because this lane is for cycling.",v:""},{t:"You shouldn't cycle here.",v:""},{t:"You shouldn't be dangerous.",v:""}], a:0, e:"Lời khuyên không nên làm gì: You shouldn't walk here..."},
+      {q:"5. My sister lives far away, but she comes back home every Tet. (THOUGH)", v:"Chị sống xa nhưng vẫn về Tết.", o:[{t:"Though my sister lives far away, she comes back home every Tet.",v:""},{t:"She comes back though she lives near.",v:""},{t:"Though she comes back, she lives far.",v:""}], a:0, e:"Though đứng đầu câu chỉ sự nhượng bộ (Mặc dù)."}
+    ]
+  },
+
+  // --- SKILLS: READING ---
+  {
+    id: "skills_read", title: "6. Skills - Reading", desc: "La Tomatina Festival", type: "reading",
+    content: [
+      {e:"1. La Tomatina is an unusual festival. It's a fun fight with tomatoes. People hold it in Buñol, Spain on the last Wednesday of every August.", v:"La Tomatina là lễ hội kỳ lạ. Đó là cuộc chiến cà chua vui nhộn. Người ta tổ chức ở Buñol, TBN vào thứ Tư cuối cùng của tháng 8."},
+      {e:"2. In the town square, there is a high pole with a ham on top of it. People climb the pole and get the ham. At 11 a.m., a jet of water shoots from water cannons, and people start throwing tomatoes.", v:"Ở quảng trường có cây cột cao treo giăm bông. Mọi người leo lên lấy giăm bông. Lúc 11h, vòi rồng phun nước và mọi người bắt đầu ném cà chua."},
+      {e:"People throw bags of tomatoes at the crowd. They then throw tomatoes at one another. After one hour, there is another jet of water, and people stop throwing.", v:"Người ta ném túi cà chua vào đám đông, rồi ném vào nhau. Sau 1 tiếng, vòi rồng lại phun và mọi người dừng ném."},
+      {e:"3. The whole square now is red with rivers of tomato juice. After the fight, many people go to restaurants to try paella. It is a traditional Spanish rice dish. It has rice, chicken, seafood, and herbs.", v:"Cả quảng trường đỏ rực dòng sông nước cà chua. Sau đó, nhiều người đi ăn Paella - món cơm truyền thống TBN gồm cơm, gà, hải sản, thảo mộc."}
+    ]
+  },
+  {
+    id: "skills_read_ex1", title: "Skills - Reading Ex 1", desc: "Match Headings", type: "quiz",
+    qs: [
+      {q:"Paragraph 1 talks about:", v:"Đoạn 1 nói về:", o:[{t:"B. General information about the festival",v:"Thông tin chung"},{t:"A. Food after festival",v:""},{t:"C. Activities",v:""}], a:0, e:"Đoạn 1 giới thiệu tên, địa điểm, thời gian (General Info)."},
+      {q:"Paragraph 2 talks about:", v:"Đoạn 2 nói về:", o:[{t:"C. Activities at the festival",v:"Các hoạt động"},{t:"A. Food",v:""},{t:"B. Info",v:""}], a:0, e:"Đoạn 2 mô tả leo cột, ném cà chua (Activities)."},
+      {q:"Paragraph 3 talks about:", v:"Đoạn 3 nói về:", o:[{t:"A. Food after the festival",v:"Đồ ăn sau lễ hội"},{t:"B. Info",v:""},{t:"C. Activities",v:""}], a:0, e:"Đoạn 3 nhắc đến món Paella (Food)."}
+    ]
+  },
+  {
+    id: "skills_read_ex2", title: "Skills - Reading Ex 2", desc: "Answer Questions", type: "quiz",
+    qs: [
+      {q:"1. When and where do people hold La Tomatina?", v:"Tổ chức khi nào, ở đâu?", o:[{t:"Last Wednesday of August, in Buñol, Spain",v:""},{t:"First Sunday of July, in Madrid",v:""},{t:"Every day in Spain",v:""}], a:0, e:"Bài đọc: 'in Buñol, Spain on the last Wednesday of every August'."},
+      {q:"2. What is on the top of the pole?", v:"Trên đỉnh cột có gì?", o:[{t:"A ham",v:"Miếng giăm bông"},{t:"A flag",v:""},{t:"A tomato",v:""}], a:0, e:"Bài đọc: 'a high pole with a ham on top'."},
+      {q:"3. What signals the start and end of the festival?", v:"Tín hiệu bắt đầu và kết thúc?", o:[{t:"A jet of water",v:"Vòi phun nước"},{t:"A whistle",v:""},{t:"A shout",v:""}], a:0, e:"Bài đọc: 'a jet of water shoots...' (start) và 'another jet of water' (end)."},
+      {q:"4. How long is the fight?", v:"Trận chiến kéo dài bao lâu?", o:[{t:"One hour",v:"1 tiếng"},{t:"Two hours",v:""},{t:"All day",v:""}], a:0, e:"Bài đọc: 'After one hour... stop throwing'."},
+      {q:"5. What is paella?", v:"Paella là gì?", o:[{t:"A traditional Spanish rice dish",v:"Món cơm TBN"},{t:"A tomato drink",v:""},{t:"A type of ham",v:""}], a:0, e:"Bài đọc: 'traditional Spanish rice dish'."}
+    ]
+  },
+
+  // --- SKILLS: LISTENING ---
+  {
+    id: "skills_listen", title: "7. Skills - Listening", desc: "Trang talks about watching films", type: "dialogue",
+    script: [
+      {r:"Trang", e:"My family mostly watches films at home.", v:"Gia đình tớ chủ yếu xem phim ở nhà."},
+      {r:"Trang", e:"Watching films together improves our relationship.", v:"Xem phim cùng nhau cải thiện mối quan hệ."},
+      {r:"Trang", e:"We can spend quality time together.", v:"Chúng tớ dành thời gian chất lượng bên nhau."},
+      {r:"Trang", e:"After watching a film, we talk about its content and what we like about the film.", v:"Sau khi xem, cả nhà nói về nội dung và điều mình thích ở phim."},
+      {r:"Trang", e:"Watching films in English is good for my language skills.", v:"Xem phim tiếng Anh tốt cho kỹ năng ngôn ngữ của tớ."}
+    ]
+  },
+  {
+    id: "skills_listen_ex4", title: "Skills - Listening Ex 4", desc: "Fill in each blank with ONE word (Word Bank)", type: "quiz",
+    qs: [
+      {q:"1. Trang's family mostly watches films at ______.", v:"Gia đình Trang xem phim ở...", o:[{t:"home",v:"nhà"},{t:"cinema",v:""},{t:"school",v:""}], a:0, e:"Trang: 'watches films at home'."},
+      {q:"2. Watching films together improves their ______.", v:"Cải thiện ______ của họ.", o:[{t:"relationship",v:"mối quan hệ"},{t:"health",v:""},{t:"money",v:""}], a:0, e:"Trang: 'improves our relationship'."},
+      {q:"3. They can spend quality ______ together.", v:"Dành ______ chất lượng bên nhau.", o:[{t:"time",v:"thời gian"},{t:"food",v:""},{t:"film",v:""}], a:0, e:"Trang: 'spend quality time'."},
+      {q:"4. After watching, they talk about its ______ and what they like.", v:"Họ nói về ______ phim.", o:[{t:"content",v:"nội dung"},{t:"actors",v:""},{t:"music",v:""}], a:0, e:"Trang: 'talk about its content'."},
+      {q:"5. Watching films in English is good for her ______ skills.", v:"Tốt cho kỹ năng ______.", o:[{t:"language",v:"ngôn ngữ"},{t:"listening",v:""},{t:"speaking",v:""}], a:0, e:"Trang: 'good for my language skills'."}
+    ]
+  }
+];
+
+/* ==========================================================================
+   GAME ENGINE: MUSIC, TTS, RENDERING
+   ========================================================================== */
+let totalQ = 0;
+let answeredQ = 0;
+let score = 0;
+let isMusicOn = false;
+let isViVisible = true;
+let audioCtx, musicInterval;
+let synth = window.speechSynthesis;
+let voices = [];
+
+// Pre-calc total questions
+DATA.forEach(s => { if(s.qs) totalQ += s.qs.length; });
+
+window.onload = () => {
+  if (synth.onvoiceschanged !== undefined) synth.onvoiceschanged = () => { voices = synth.getVoices(); };
+  setTimeout(() => { voices = synth.getVoices(); }, 500);
+  
+  document.getElementById('totalQ').innerText = totalQ;
+  renderSidebar();
+  loadSlide(0);
+};
+
+/* --- RENDER SIDEBAR --- */
+function renderSidebar() {
+  const sb = document.getElementById('sidebar');
+  let html = '';
+  DATA.forEach((sec, i) => {
+    html += `<button class="nav-btn ${i===0?'active':''}" id="nav-${i}" onclick="loadSlide(${i})">
+      ${sec.title}
+    </button>`;
+  });
+  sb.innerHTML = html;
+}
+
+/* --- RENDER SLIDE --- */
+function loadSlide(idx) {
+  stopAudio();
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(`nav-${idx}`).classList.add('active');
+
+  const data = DATA[idx];
+  const main = document.getElementById('main');
+  
+  let html = `<div class="slide">
+    <h2>${data.title}</h2>
+    <div class="desc">${data.desc}</div>`;
+
+  // TYPE: DIALOGUE
+  if (data.type === 'dialogue') {
+    html += `
+      <div style="margin-bottom:10px;">
+        <button class="ctrl-btn active" onclick="playScript(${idx})">▶ Nghe hội thoại</button>
+        <button class="ctrl-btn" onclick="stopAudio()">◼ Dừng</button>
+      </div>
+      <div class="scroll-content">`;
+    data.script.forEach((l, i) => {
+      html += `<div class="line" id="line-${i}" onclick="speakLine(${idx}, ${i})">
+        <span class="role" style="color:${getRoleColor(l.r)}">${l.r}:</span> 
+        <span class="en">${l.e}</span>
+        <span class="vi ${isViVisible?'':'hidden'}">${l.v}</span>
+      </div>`;
+    });
+    html += `</div>
+      <button class="next-btn" onclick="loadSlide(${idx+1})" style="display:block">Tiếp theo ➜</button>
+    `;
+  }
+  
+  // TYPE: READING
+  else if (data.type === 'reading') {
+    html += `<div class="scroll-content">`;
+    data.content.forEach(p => {
+      html += `<p style="margin-bottom:12px">
+        <span class="en" style="font-weight:600">${p.e}</span>
+        <span class="vi ${isViVisible?'':'hidden'}">${p.v}</span>
+      </p>`;
+    });
+    html += `</div>`;
+    if(data.qs) {
+       data.qs.forEach((q, qIdx) => { html += renderQuizItem(idx, q, qIdx); });
+    }
+    if(idx < DATA.length - 1) {
+        html += `<button class="next-btn" style="display:block" onclick="loadSlide(${idx+1})">Chuyển phần tiếp theo ➜</button>`;
+    }
+  }
+
+  // TYPE: QUIZ
+  else if (data.type === 'quiz') {
+    data.qs.forEach((q, qIdx) => { html += renderQuizItem(idx, q, qIdx); });
+    if (idx < DATA.length - 1) {
+      html += `<button class="next-btn" style="display:block" onclick="loadSlide(${idx+1})">Chuyển phần tiếp theo ➜</button>`;
+    } else {
+      html += `<div style="text-align:center; margin-top:20px; color:#27ae60; font-weight:bold; font-size:18px">🎉 CHÚC MỪNG! BẠN ĐÃ HOÀN THÀNH REVIEW 3! 🎉</div>`;
+    }
+  }
+
+  html += `</div>`;
+  main.innerHTML = html;
+}
+
+function renderQuizItem(idx, q, qIdx) {
+    // SHUFFLE OPTIONS
+    let options = q.o.map((opt, i) => ({...opt, originalIndex: i}));
+    for (let i = options.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [options[i], options[j]] = [options[j], options[i]];
+    }
+
+    let itemHtml = `
+      <div class="q-block" id="q-${idx}-${qIdx}">
+        <div class="q-text">${qIdx+1}. ${q.q}</div>
+        <div class="q-vi ${isViVisible?'':'hidden'}">${q.v}</div>
+        <div class="opts-grid">`;
+    options.forEach((opt, oIdx) => {
+      itemHtml += `<button class="opt-btn" onclick="checkAns(this, ${idx}, ${qIdx}, ${opt.originalIndex}, ${q.a})">
+        <span>${opt.t}</span>
+        <span class="opt-sub ${isViVisible?'':'hidden'}">${opt.v}</span>
+      </button>`;
+    });
+    itemHtml += `</div>
+        <div class="expl-box" id="expl-${idx}-${qIdx}">
+          <span class="expl-title">GIẢI THÍCH CHI TIẾT:</span> ${q.e}
+        </div>
+      </div>
+    `;
+    return itemHtml;
+}
+
+/* --- LOGIC --- */
+function checkAns(btn, sIdx, qIdx, uAns, cAns) {
+  const parent = btn.parentElement;
+  const btns = parent.getElementsByClassName('opt-btn');
+  for(let b of btns) b.style.pointerEvents = 'none';
+
+  const explBox = document.getElementById(`expl-${sIdx}-${qIdx}`);
+  explBox.style.display = 'block';
+
+  if (uAns === cAns) {
+    btn.classList.add('correct');
+    score += 10;
+    document.getElementById('score').innerText = score;
+    setTimeout(() => {
+        explBox.scrollIntoView({behavior: "smooth", block: "center"});
+    }, 500);
+  } else {
+    btn.classList.add('wrong');
+  }
+  
+  answeredQ++;
+  document.getElementById('qCount').innerText = Math.min(answeredQ, totalQ);
+}
+
+function getRoleColor(role) {
+  if(['Trang'].includes(role)) return '#F44336';
+  return '#FFC107';
+}
+
+/* --- AUDIO & TTS --- */
+function toggleMusic() {
+  isMusicOn = !isMusicOn;
+  const btn = document.getElementById('btnMusic');
+  btn.innerText = isMusicOn ? "🎵 Nhạc: ON" : "🎵 Nhạc: OFF";
+  btn.classList.toggle('music-on', isMusicOn);
+
+  if (isMusicOn) {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    playBeat();
+  } else {
+    clearInterval(musicInterval);
+  }
+}
+
+function playBeat() {
+  // Energetic Techno Beat
+  const notes = [130.81, 146.83, 164.81, 196.00]; 
+  let step = 0;
+  
+  function tick() {
+    if (!isMusicOn) return;
+    const now = audioCtx.currentTime;
+    
+    if (step % 2 === 0) {
+      let osc = audioCtx.createOscillator();
+      let g = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.value = notes[Math.floor(Math.random()*notes.length)] * 2;
+      g.gain.setValueAtTime(0, now);
+      g.gain.linearRampToValueAtTime(0.04, now + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + 0.4);
+    }
+    if (step % 4 === 0) {
+       let kick = audioCtx.createOscillator();
+       let kg = audioCtx.createGain();
+       kick.frequency.setValueAtTime(150, now);
+       kick.frequency.exponentialRampToValueAtTime(0.01, now + 0.5);
+       kg.gain.setValueAtTime(0.5, now);
+       kg.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+       kick.connect(kg); kg.connect(audioCtx.destination);
+       kick.start(now); kick.stop(now + 0.5);
+    }
+    step++;
+  }
+  musicInterval = setInterval(tick, 180);
+}
+
+function playScript(idx) {
+  if(isMusicOn) clearInterval(musicInterval); 
+  const script = DATA[idx].script;
+  synth.cancel();
+  let i = 0;
+  
+  function next() {
+    if (i >= script.length) {
+      if(isMusicOn) playBeat();
+      return;
+    }
+    const line = script[i];
+    const u = new SpeechSynthesisUtterance(line.e);
+    
+    const voices = synth.getVoices();
+    const isFemale = ['Trang','Lan'].includes(line.r);
+    u.voice = voices.find(v => v.name.includes(isFemale ? 'Female' : 'Male')) || voices[0];
+    u.rate = 0.9;
+
+    document.querySelectorAll('.line').forEach(l => l.classList.remove('active'));
+    const el = document.getElementById(`line-${i}`);
+    if(el) {
+      el.classList.add('active');
+      el.scrollIntoView({behavior:"smooth", block:"center"});
+    }
+
+    u.onend = () => { i++; next(); };
+    synth.speak(u);
+  }
+  next();
+}
+
+function stopAudio() {
+  synth.cancel();
+  if(isMusicOn) playBeat();
+}
+
+function speakLine(sIdx, lIdx) {
+  synth.cancel();
+  const line = DATA[sIdx].script[lIdx];
+  const u = new SpeechSynthesisUtterance(line.e);
+  const voices = synth.getVoices();
+  const isFemale = ['Trang','Lan'].includes(line.r);
+  u.voice = voices.find(v => v.name.includes(isFemale ? 'Female' : 'Male')) || voices[0];
+  synth.speak(u);
+  
+  document.querySelectorAll('.line').forEach(l => l.classList.remove('active'));
+  document.getElementById(`line-${lIdx}`).classList.add('active');
+}
+
+function toggleVi() {
+  isViVisible = !isViVisible;
+  document.querySelectorAll('.vi, .q-vi, .opt-sub').forEach(el => el.classList.toggle('hidden', !isViVisible));
+  const btn = document.getElementById('btnVi');
+  btn.classList.toggle('active');
+  btn.innerText = isViVisible ? "🇻🇳 Dịch: ON" : "🇻🇳 Dịch: OFF";
+}
+
+if (speechSynthesis.onvoiceschanged !== undefined) {
+  speechSynthesis.onvoiceschanged = () => { voices = synth.getVoices(); };
+}
+
+</script>
+</body>
+</html>
